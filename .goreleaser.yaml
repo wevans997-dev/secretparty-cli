@@ -4,7 +4,7 @@ project_name: sp
 
 before:
   hooks:
-    - go mod tidy
+    - cd cli && go mod tidy
 
 builds:
   - id: sp
@@ -31,11 +31,10 @@ builds:
 
 archives:
   - id: default
-    format: tar.gz
+    formats:
+      - tar.gz
+      - zip
     name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
-    format_overrides:
-      - goos: windows
-        format: zip
     files:
       - README.md
       - LICENSE*
