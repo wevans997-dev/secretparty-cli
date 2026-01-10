@@ -58,7 +58,7 @@ changelog:
 
 release:
   github:
-    owner: wevans
+    owner: wevans997-dev
     name: secretparty-cli
   draft: false
   prerelease: auto

@@ -2,15 +2,15 @@
 
 A terminal UI for managing [Secret Party](https://secretparty.io) events.
 
-![License](https://img.shields.io/github/license/wevans/secretparty-cli)
-![Release](https://img.shields.io/github/v/release/wevans/secretparty-cli)
+![License](https://img.shields.io/github/license/wevans997-dev/secretparty-cli)
+![Release](https://img.shields.io/github/v/release/wevans997-dev/secretparty-cli)
 
 ## Installation
 
 ### Quick Install (macOS/Linux)
 
 ```bash
-curl -sSL https://raw.githubusercontent.com/wevans/secretparty-cli/main/install.sh | sh
+curl -sSL https://raw.githubusercontent.com/wevans997-dev/secretparty-cli/main/install.sh | sh
 ```
 
 ### Go Install
@@ -18,7 +18,7 @@ curl -sSL https://raw.githubusercontent.com/wevans/secretparty-cli/main/install.
 If you have Go installed:
 
 ```bash
-go install github.com/wevans/secretparty-cli/cli/cmd/secretparty@latest
+go install github.com/wevans997-dev/secretparty-cli/cli/cmd/secretparty@latest
 ```
 
 Note: The binary will be named `secretparty`. Rename it to `sp` if you prefer:
@@ -28,7 +28,7 @@ mv $(go env GOPATH)/bin/secretparty $(go env GOPATH)/bin/sp
 
 ### Download Binary
 
-Download the latest release for your platform from the [Releases page](https://github.com/wevans/secretparty-cli/releases).
+Download the latest release for your platform from the [Releases page](https://github.com/wevans997-dev/secretparty-cli/releases).
 
 | Platform | Download |
 |----------|----------|
@@ -41,7 +41,7 @@ Download the latest release for your platform from the [Releases page](https://g
 ### Build from Source
 
 ```bash
-git clone https://github.com/wevans/secretparty-cli.git
+git clone https://github.com/wevans997-dev/secretparty-cli.git
 cd secretparty-cli/cli
 go build -o sp ./cmd/secretparty
 ./sp

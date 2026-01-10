@@ -1,7 +1,7 @@
 #!/bin/sh
 set -e
 
-REPO="wevans/secretparty-cli"
+REPO="wevans997-dev/secretparty-cli"
 BINARY="sp"
 INSTALL_DIR="${INSTALL_DIR:-/usr/local/bin}"
 
