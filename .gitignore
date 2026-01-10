@@ -1,0 +1,26 @@
+# Binaries
+cli/secretparty
+cli/sp
+cli/debug-api
+*.exe
+
+# Debug
+cli/cmd/debug/
+
+# CSV exports
+*.csv
+
+# OS files
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Go
+vendor/
+
+# Credentials (should use system keyring, but just in case)
+credentials.json
