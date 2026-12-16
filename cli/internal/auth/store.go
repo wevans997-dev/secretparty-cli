@@ -60,7 +60,7 @@ func (s *Store) Save(creds Credentials) error {
 		return nil
 	}
 
-	// Fallback to encrypted file
+	// Fallback to a file only this user can read
 	return s.saveToFile(creds)
 }
 
@@ -101,7 +101,7 @@ func getConfigPath() string {
 	return filepath.Join(home, ".config", "secretparty", "credentials.json")
 }
 
-// saveToFile saves credentials to an encrypted file
+// saveToFile saves credentials to a file only this user can read. It is not encrypted.
 func (s *Store) saveToFile(creds Credentials) error {
 	dir := filepath.Dir(s.configPath)
 	if err := os.MkdirAll(dir, 0700); err != nil {
@@ -113,8 +113,11 @@ func (s *Store) saveToFile(creds Credentials) error {
 		return err
 	}
 
-	// TODO: Add encryption for file-based storage
-	return os.WriteFile(s.configPath, data, 0600)
+	if err := os.WriteFile(s.configPath, data, 0600); err != nil {
+		return err
+	}
+	// WriteFile keeps the mode of a file that already exists
+	return os.Chmod(s.configPath, 0600)
 }
 
 // loadFromFile loads credentials from file
