@@ -54,6 +54,7 @@ go build -o sp ./cmd/secretparty
 - **Event Details**: See ticket type breakdown, sales stats, and attendee lists
 - **Attendee Management**: View attendees sorted alphabetically, paginated display
 - **CSV Export**: Export attendee lists to CSV files
+- **Full Export**: Save guests, tickets and invitations for every event you own
 - **Event Creation**: Step-by-step wizard to create new events with ticket types
 
 ## Usage
@@ -74,6 +75,33 @@ sp
 | `Esc` | Go back |
 | `e` | Export to CSV (on event detail screen) |
 | `Ctrl+C` | Quit |
+
+### Sign In From a Terminal
+
+These work over SSH on a machine with no browser. What you type stays hidden.
+
+```bash
+sp login           # email and password
+sp login --token   # a token copied from a browser where you are signed in
+```
+
+For the token, sign in to secretparty.io on any computer, open the browser console, run `localStorage.getItem("token")`, and paste the result at the prompt.
+
+### Export Your Data
+
+```bash
+sp export --all                  # every event you own
+sp export --event ID             # one event
+sp export --all --out ~/private  # choose the folder (default: ~/secretparty-export)
+```
+
+Each event gets a folder with its details, ticket types, tickets, invitations and your past-contacts list, as JSON exactly as Secret Party returns it. `manifest.json` holds only counts, including how many records have a value in each field.
+
+- It only reads. Nothing on Secret Party is changed and no email is sent.
+- An event is saved only if the number of tickets and invitations matches Secret Party's own count.
+- If it stops partway, run it again to carry on. Events already saved are not fetched again, so use a new folder for a fresh copy.
+- Events where you are a teammate but not the owner are skipped.
+- **The files hold guests' personal details and payment references.** Only your user can open them, and `sp` refuses to save inside a git repository.
 
 ### Event Creation Wizard
 

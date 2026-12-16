@@ -16,6 +16,7 @@ const (
 // Client handles all API communication
 type Client struct {
 	httpClient *http.Client
+	baseURL    string
 	token      string
 }
 
@@ -25,8 +26,16 @@ func NewClient(token string) *Client {
 		httpClient: &http.Client{
 			Timeout: 30 * time.Second,
 		},
-		token: token,
+		baseURL: BaseURL,
+		token:   token,
 	}
+}
+
+// NewClientAt creates a client for another address, such as a test server
+func NewClientAt(baseURL, token string) *Client {
+	c := NewClient(token)
+	c.baseURL = baseURL
+	return c
 }
 
 // SetToken updates the auth token
@@ -45,7 +54,7 @@ func (c *Client) request(method, path string, body interface{}) ([]byte, error) 
 		reqBody = bytes.NewBuffer(jsonBody)
 	}
 
-	req, err := http.NewRequest(method, BaseURL+path, reqBody)
+	req, err := http.NewRequest(method, c.baseURL+path, reqBody)
 	if err != nil {
 		return nil, fmt.Errorf("failed to create request: %w", err)
 	}
@@ -69,12 +78,25 @@ func (c *Client) request(method, path string, body interface{}) ([]byte, error) 
 	if resp.StatusCode >= 400 {
 		var apiErr APIError
 		if json.Unmarshal(respBody, &apiErr) == nil && apiErr.Message != "" {
-			return nil, fmt.Errorf("API error: %s", apiErr.Message)
+			return nil, &StatusError{Code: resp.StatusCode, Message: apiErr.Message}
 		}
-		return nil, fmt.Errorf("API error: status %d", resp.StatusCode)
+		return nil, &StatusError{Code: resp.StatusCode}
 	}
 
 	return respBody, nil
+}
+
+// StatusError is a response with a 4xx or 5xx status
+type StatusError struct {
+	Code    int
+	Message string
+}
+
+func (e *StatusError) Error() string {
+	if e.Message != "" {
+		return fmt.Sprintf("API error: %s", e.Message)
+	}
+	return fmt.Sprintf("API error: status %d", e.Code)
 }
 
 // APIError represents an error response from the API
